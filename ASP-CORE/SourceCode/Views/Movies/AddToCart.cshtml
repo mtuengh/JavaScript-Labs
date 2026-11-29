@@ -1,0 +1,370 @@
+
+@model MSSV_HoVaTen.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<style>
+    body {
+        background: #090d16 !important;
+        color: white;
+    }
+
+    .cart-page {
+        padding: 30px 0 60px;
+    }
+
+    .cart-heading {
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .cart-subtitle {
+        color: #94a3b8;
+        margin-bottom: 30px;
+    }
+
+    .cart-panel {
+        background: #111827;
+        border: 1px solid #293448;
+        border-radius: 16px;
+        padding: 22px;
+    }
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 22px 0;
+        border-bottom: 1px solid #293448;
+    }
+
+    .cart-poster {
+        width: 95px;
+        height: 140px;
+        object-fit: contain;
+        background: #05080e;
+        border-radius: 9px;
+    }
+
+    .cart-info {
+        flex: 1;
+        min-width: 140px;
+    }
+
+    .cart-title {
+        color: white;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .cart-price {
+        color: #94a3b8;
+        font-size: 14px;
+    }
+
+    .quantity-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .quantity-button {
+        width: 34px;
+        height: 34px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: white;
+        border-radius: 7px;
+    }
+
+    .quantity-button:hover {
+        background: #dc2626;
+    }
+
+    .item-total {
+        color: #f87171;
+        font-size: 18px;
+        font-weight: 700;
+        min-width: 100px;
+    }
+
+    .remove-button {
+        background: transparent;
+        border: none;
+        color: #f87171;
+        font-size: 14px;
+    }
+
+    .summary-panel {
+        background: #111827;
+        border: 1px solid #293448;
+        border-radius: 16px;
+        padding: 25px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 20px 0;
+        color: #cbd5e1;
+    }
+
+    .total-price {
+        color: #f87171;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .checkout-button {
+        display: block;
+        background: #dc2626;
+        color: white;
+        text-align: center;
+        padding: 14px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 25px;
+    }
+
+    .checkout-button:hover {
+        background: #b91c1c;
+        color: white;
+    }
+
+    .continue-button {
+        display: block;
+        border: 1px solid #475569;
+        color: white;
+        text-align: center;
+        padding: 12px;
+        border-radius: 9px;
+        text-decoration: none;
+        margin-top: 12px;
+    }
+
+    .continue-button:hover {
+        background: #263246;
+        color: white;
+    }
+
+    .empty-cart {
+        padding: 65px 20px;
+        text-align: center;
+        color: #94a3b8;
+    }
+</style>
+
+<div class="cart-page">
+
+    <div style="color:#f87171;
+                letter-spacing:3px;
+                font-weight:700;">
+        MINH TUE CINEMA
+    </div>
+
+    <h1 class="cart-heading">
+        Giỏ hàng của bạn
+    </h1>
+
+    <p class="cart-subtitle">
+        Kiểm tra những bộ phim bạn đã lựa chọn.
+    </p>
+
+    <div class="row g-4">
+
+        <div class="col-12 col-lg-8">
+
+            <div class="cart-panel">
+
+                <h4 class="fw-bold">
+                    Phim đã chọn
+                </h4>
+
+                @if (Model.ChiTietHoaDons.Count == 0)
+                {
+                    <div class="empty-cart">
+
+                        <div style="font-size:60px;">
+                            🛒
+                        </div>
+
+                        <h4>Giỏ hàng đang trống</h4>
+
+                        <p>
+                            Hãy khám phá và lựa chọn
+                            những bộ phim yêu thích.
+                        </p>
+
+                        <a asp-action="Index"
+                           class="btn btn-danger">
+                            Khám phá phim
+                        </a>
+
+                    </div>
+                }
+
+                @foreach (var ct in Model.ChiTietHoaDons)
+                {
+                    <div class="cart-item">
+
+                        <img class="cart-poster"
+                             src="@ct.MovieObj.PicturePath"
+                             alt="@ct.MovieObj.Title"
+                             onerror="this.style.visibility='hidden';" />
+
+                        <div class="cart-info">
+
+                            <div class="cart-title">
+                                @ct.MovieObj.Title
+                            </div>
+
+                            <div class="cart-price">
+                                Đơn giá:
+                                @ct.MovieObj.Price.ToString("N0") đ
+                            </div>
+
+                        </div>
+
+                        <div class="quantity-box">
+
+                            <form asp-action="UpdateCart"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@ct.MaMovie" />
+
+                                <input type="hidden"
+                                       name="change"
+                                       value="-1" />
+
+                                <button type="submit"
+                                        class="quantity-button">
+                                    −
+                                </button>
+
+                            </form>
+
+                            <strong>
+                                @ct.SoLuong
+                            </strong>
+
+                            <form asp-action="UpdateCart"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@ct.MaMovie" />
+
+                                <input type="hidden"
+                                       name="change"
+                                       value="1" />
+
+                                <button type="submit"
+                                        class="quantity-button">
+                                    +
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                        <div class="item-total">
+                            @((ct.SoLuong *
+                                ct.MovieObj.Price).ToString("N0")) đ
+                        </div>
+
+                        <form asp-action="RemoveFromCart"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="maMovies"
+                                   value="@ct.MaMovie" />
+
+                            <button type="submit"
+                                    class="remove-button">
+                                Xóa
+                            </button>
+
+                        </form>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-lg-4">
+
+            <div class="summary-panel">
+
+                <h4 class="fw-bold">
+                    Tổng đơn hàng
+                </h4>
+
+                <div class="summary-row">
+
+                    <span>Số lượng</span>
+
+                    <strong>
+                        @Model.ChiTietHoaDons.Sum(x => x.SoLuong)
+                        phim
+                    </strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Tạm tính</span>
+
+                    <strong>
+                        @Model.TongTien.ToString("N0") đ
+                    </strong>
+
+                </div>
+
+                <hr style="border-color:#475569;" />
+
+                <div class="summary-row align-items-center">
+
+                    <strong>Total</strong>
+
+                    <span class="total-price">
+                        @Model.TongTien.ToString("N0") đ
+                    </span>
+
+                </div>
+
+                @if (Model.ChiTietHoaDons.Count > 0)
+                {
+                    <a asp-action="Checkout"
+                       class="checkout-button">
+                        Tiến hành thanh toán
+                    </a>
+                }
+
+                <a asp-action="Index"
+                   class="continue-button">
+                    ← Tiếp tục mua phim
+                </a>
+
+                <p class="mt-4 small"
+                   style="color:#94a3b8;">
+                    Đơn hàng của bạn sẽ được xác nhận
+                    tại bước thanh toán.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

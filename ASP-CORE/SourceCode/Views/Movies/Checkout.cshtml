@@ -1,0 +1,319 @@
+
+@model MSSV_HoVaTen.Models.ShippingDetail
+@using MSSV_HoVaTen.Models
+@using MSSV_HoVaTen.Extension
+
+@{
+    ViewData["Title"] = "Thanh toán";
+
+    var cart = Context.Session.Get<HoaDon>("HoaDon");
+}
+
+<style>
+    body {
+        background: #090d16 !important;
+        color: white;
+    }
+
+    .checkout-page {
+        padding: 35px 0 60px;
+    }
+
+    .checkout-panel {
+        background: #111827;
+        border: 1px solid #293448;
+        border-radius: 18px;
+        padding: 30px;
+    }
+
+    .checkout-page .form-control {
+        background: #090d16;
+        color: white;
+        border: 1px solid #334155;
+        border-radius: 9px;
+        padding: 13px;
+    }
+
+    .checkout-page .form-control:focus {
+        background: #090d16;
+        color: white;
+        border-color: #ef4444;
+        box-shadow: none;
+    }
+
+    .checkout-page .form-control::placeholder {
+        color: #64748b;
+    }
+
+    .checkout-page .form-label {
+        font-weight: 600;
+        color: #cbd5e1;
+        margin-bottom: 10px;
+    }
+
+    .checkout-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-bottom: 1px solid #293448;
+        padding: 16px 0;
+    }
+
+    .checkout-poster {
+        width: 60px;
+        height: 90px;
+        object-fit: contain;
+        border-radius: 6px;
+    }
+
+    .order-total {
+        color: #f87171;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .confirm-button {
+        width: 100%;
+        border: none;
+        border-radius: 9px;
+        padding: 15px;
+        background: #dc2626;
+        color: white;
+        font-weight: 700;
+    }
+
+    .confirm-button:hover {
+        background: #b91c1c;
+    }
+</style>
+
+<div class="checkout-page">
+
+    <div style="color:#f87171;
+                letter-spacing:3px;
+                font-weight:700;">
+        MINH TUE CINEMA
+    </div>
+
+    <h1 class="fw-bold mt-2">
+        Thanh toán đơn hàng
+    </h1>
+
+    <p style="color:#94a3b8;">
+        Hoàn tất thông tin để xác nhận đơn hàng.
+    </p>
+
+    <div class="row g-4 mt-3">
+
+        <div class="col-12 col-lg-7">
+
+            <div class="checkout-panel">
+
+                <h4 class="fw-bold mb-4">
+                    Thông tin khách hàng
+                </h4>
+
+                <form asp-action="Checkout"
+                      method="post">
+
+                    <div asp-validation-summary="All"
+                         class="text-danger">
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="Name"
+                               class="form-label">
+                        </label>
+
+                        <input asp-for="Name"
+                               class="form-control"
+                               placeholder="Nhập họ và tên" />
+
+                        <span asp-validation-for="Name"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="Email"
+                               class="form-label">
+                        </label>
+
+                        <input asp-for="Email"
+                               class="form-control"
+                               placeholder="example@gmail.com" />
+
+                        <span asp-validation-for="Email"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="Mobile"
+                               class="form-label">
+                        </label>
+
+                        <input asp-for="Mobile"
+                               class="form-control"
+                               placeholder="Nhập số điện thoại" />
+
+                        <span asp-validation-for="Mobile"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="Address"
+                               class="form-label">
+                        </label>
+
+                        <textarea asp-for="Address"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Nhập địa chỉ nhận hàng">
+                        </textarea>
+
+                        <span asp-validation-for="Address"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="ReleaseDate"
+                               class="form-label">
+                        </label>
+
+                        <input asp-for="ReleaseDate"
+                               type="date"
+                               class="form-control" />
+
+                        <span asp-validation-for="ReleaseDate"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="p-3 mb-4 rounded"
+                         style="background:#1e293b;">
+
+                        <strong>
+                            Phương thức thanh toán
+                        </strong>
+
+                        <p class="mb-0 mt-2"
+                           style="color:#94a3b8;">
+                            Thanh toán khi nhận hàng (COD)
+                        </p>
+
+                    </div>
+
+                    <button type="submit"
+                            class="confirm-button">
+
+                        Xác nhận đặt hàng
+
+                    </button>
+
+                    <a asp-action="Cart"
+                       class="btn btn-outline-light w-100 mt-3">
+
+                        Quay lại giỏ hàng
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-lg-5">
+
+            <div class="checkout-panel">
+
+                <h4 class="fw-bold">
+                    Đơn hàng của bạn
+                </h4>
+
+                @foreach (var ct in cart.ChiTietHoaDons)
+                {
+                    <div class="checkout-item">
+
+                        <img src="@ct.MovieObj.PicturePath"
+                             class="checkout-poster"
+                             alt="@ct.MovieObj.Title"
+                             onerror="this.onerror=null;this.src='/images/no-image.jpg';" />
+
+                        <div class="flex-grow-1">
+
+                            <strong>
+                                @ct.MovieObj.Title
+                            </strong>
+
+                            <div style="color:#94a3b8;
+                                        font-size:13px;">
+
+                                Số lượng: @ct.SoLuong
+
+                            </div>
+
+                        </div>
+
+                        <strong style="color:#f87171;">
+
+                            @((ct.SoLuong *
+                                ct.MovieObj.Price).ToString("N0")) đ
+
+                        </strong>
+
+                    </div>
+                }
+
+                <div class="d-flex
+                            justify-content-between mt-4">
+
+                    <span>Tổng số lượng</span>
+
+                    <strong>
+                        @cart.ChiTietHoaDons.Sum(x => x.SoLuong)
+                    </strong>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex
+                            justify-content-between
+                            align-items-center">
+
+                    <strong>Tổng thanh toán</strong>
+
+                    <span class="order-total">
+                        @cart.TongTien.ToString("N0") đ
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+}

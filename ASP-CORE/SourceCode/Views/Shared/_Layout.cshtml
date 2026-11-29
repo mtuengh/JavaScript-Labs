@@ -1,0 +1,336 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Minh Tue Cinema</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <style>
+        body {
+            background: #f5f7fb;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cinema-navbar {
+            background: #090d16;
+            padding: 18px 0;
+            border-bottom: 1px solid #202938;
+        }
+
+        .cinema-brand {
+            color: #ef4444 !important;
+            font-size: 23px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .cinema-navbar .nav-link {
+            color: #b5bdca !important;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 15px !important;
+            transition: .2s;
+        }
+
+        .cinema-navbar .nav-link:hover {
+            color: #ffffff !important;
+        }
+
+        .cinema-navbar .btn-primary {
+            background: #dc2626;
+            border-color: #dc2626;
+            border-radius: 7px;
+        }
+
+        .cinema-navbar .btn-primary:hover {
+            background: #b91c1c;
+        }
+
+        .cinema-main {
+            flex: 1;
+            padding-top: 20px;
+            padding-bottom: 50px;
+        }
+
+        .cinema-footer {
+            background: #090d16;
+            color: #94a3b8;
+            padding: 40px 0 20px;
+            border-top: 1px solid #202938;
+            font-size: 14px;
+        }
+
+        .cinema-footer h5 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cinema-footer a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .cinema-footer a:hover {
+            color: #ffffff;
+        }
+
+        .footer-brand {
+            color: #ef4444;
+            font-size: 23px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg
+                    navbar-dark cinema-navbar">
+
+            <div class="container">
+
+                <a class="navbar-brand cinema-brand"
+                   asp-area=""
+                   asp-controller="Movies"
+                   asp-action="Index">
+
+                    MINH TUE CINEMA
+
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#cinemaMenu"
+                        aria-label="Mở menu">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="cinemaMenu">
+
+                    <ul class="navbar-nav me-auto">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Movies"
+                               asp-action="Index">
+
+                                Trang chủ
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Genres"
+                               asp-action="Index">
+
+                                Thể loại
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown">
+
+                                Quản lý
+
+                            </a>
+
+                            <ul class="dropdown-menu
+                                       dropdown-menu-dark">
+
+                                <li>
+
+                                    <a class="dropdown-item"
+                                       asp-area=""
+                                       asp-controller="Movies"
+                                       asp-action="Index">
+
+                                        Danh sách phim
+
+                                    </a>
+
+                                </li>
+
+                                <li>
+
+                                    <a class="dropdown-item"
+                                       asp-area=""
+                                       asp-controller="Movies"
+                                       asp-action="Create">
+
+                                        Thêm phim mới
+
+                                    </a>
+
+                                </li>
+
+                                <li>
+
+                                    <a class="dropdown-item"
+                                       asp-area=""
+                                       asp-controller="Genres"
+                                       asp-action="Index">
+
+                                        Quản lý thể loại
+
+                                    </a>
+
+                                </li>
+
+                                <li>
+
+                                    <a class="dropdown-item"
+                                       asp-area=""
+                                       asp-controller="Genres"
+                                       asp-action="Create">
+
+                                        Thêm thể loại
+
+                                    </a>
+
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                    </ul>
+
+                    <partial name="_LoginPartial" />
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <div class="container cinema-main">
+
+        <main role="main">
+            @RenderBody()
+        </main>
+
+    </div>
+
+    <footer class="cinema-footer">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-5">
+
+                    <div class="footer-brand">
+                        MINH TUE CINEMA
+                    </div>
+
+                    <p>
+                        Không gian điện ảnh dành cho
+                        những người yêu phim.
+                    </p>
+
+                    <p>
+                        Khám phá những câu chuyện đặc sắc
+                        và trải nghiệm thế giới điện ảnh.
+                    </p>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>Khám phá</h5>
+
+                    <p>
+                        <a asp-area=""
+                           asp-controller="Movies"
+                           asp-action="Index">
+                            Danh sách phim
+                        </a>
+                    </p>
+
+                    <p>
+                        <a asp-area=""
+                           asp-controller="Genres"
+                           asp-action="Index">
+                            Thể loại phim
+                        </a>
+                    </p>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>Thông tin dự án</h5>
+
+                    <p>Nguyễn Hiếu Minh Tuệ</p>
+
+                    <p>MSSV: 31241024317</p>
+
+                    <p>ASP.NET Core MVC - .NET 10</p>
+
+                </div>
+
+            </div>
+
+            <hr style="border-color:#334155;" />
+
+            <div class="text-center">
+
+                © 2026 MINH TUE CINEMA |
+                Bài tập cá nhân Phát triển ứng dụng TMĐT
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

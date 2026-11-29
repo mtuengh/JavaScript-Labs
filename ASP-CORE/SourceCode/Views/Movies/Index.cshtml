@@ -1,0 +1,644 @@
+
+@model IEnumerable<MSSV_HoVaTen.Models.Movie>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+
+    var genres = Model
+        .Where(m => m.GenreObj != null)
+        .Select(m => m.GenreObj.Name)
+        .Distinct()
+        .OrderBy(x => x)
+        .ToList();
+}
+
+<style>
+    body {
+        background: #090d16 !important;
+        color: #ffffff;
+    }
+
+    .movie-hero {
+        background: linear-gradient(
+            110deg, #35101a, #161d30, #090d16);
+        border: 1px solid #303747;
+        border-radius: 20px;
+        padding: 45px 35px;
+        margin-bottom: 30px;
+    }
+
+    .hero-label {
+        color: #f87171;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 4px;
+    }
+
+    .hero-title {
+        font-size: clamp(30px, 5vw, 48px);
+        font-weight: 900;
+        margin: 15px 0;
+        color: white;
+    }
+
+    .hero-description {
+        color: #b6c2d4;
+        max-width: 650px;
+        line-height: 1.8;
+    }
+
+    .movie-toolbar {
+        background: #111827;
+        border: 1px solid #293448;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    .movie-toolbar .form-control,
+    .movie-toolbar .form-select {
+        background-color: #090d16;
+        color: white;
+        border: 1px solid #334155;
+        border-radius: 9px;
+        min-height: 46px;
+    }
+
+    .movie-toolbar .form-control::placeholder {
+        color: #94a3b8;
+    }
+
+    .movie-toolbar .form-control:focus,
+    .movie-toolbar .form-select:focus {
+        border-color: #ef4444;
+        box-shadow: none;
+    }
+
+    .genre-filter {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .filter-button {
+        background: #182235;
+        border: 1px solid #334155;
+        color: #cbd5e1;
+        padding: 9px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        transition: .2s;
+    }
+
+    .filter-button:hover,
+    .filter-button.active {
+        background: #dc2626;
+        border-color: #dc2626;
+        color: white;
+    }
+
+    .movie-card {
+        background: #111827;
+        border: 1px solid #263246;
+        border-radius: 15px;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: .3s;
+    }
+
+    .movie-card:hover {
+        transform: translateY(-5px);
+        border-color: #ef4444;
+        box-shadow: 0 10px 25px rgba(0,0,0,.4);
+    }
+
+    .poster-box {
+        position: relative;
+        background: #05080e;
+        aspect-ratio: 2 / 3;
+        overflow: hidden;
+    }
+
+    .poster-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+
+    .movie-rating {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        color: #fbbf24;
+        background: rgba(0,0,0,.85);
+        padding: 6px 12px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .movie-content {
+        padding: 18px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .movie-genre {
+        background: rgba(239,68,68,.12);
+        color: #f87171;
+        border-radius: 20px;
+        padding: 5px 12px;
+        font-size: 12px;
+        align-self: flex-start;
+        margin-bottom: 12px;
+    }
+
+    .movie-title {
+        font-size: 21px;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 10px;
+    }
+
+    .movie-summary {
+        color: #a8b4c6;
+        font-size: 14px;
+        line-height: 1.7;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 70px;
+    }
+
+    .movie-date {
+        color: #94a3b8;
+        font-size: 13px;
+        margin: 15px 0;
+    }
+
+    .movie-price {
+        color: #f87171;
+        font-size: 24px;
+        font-weight: 800;
+        margin-top: auto;
+        margin-bottom: 15px;
+    }
+
+    .buy-button {
+        display: block;
+        background: #dc2626;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .buy-button:hover {
+        background: #b91c1c;
+        color: white;
+    }
+
+    .movie-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-top: 16px;
+    }
+
+    .movie-actions a {
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .result-count {
+        color: #94a3b8;
+        font-size: 14px;
+    }
+
+    .empty-result {
+        background: #111827;
+        border: 1px solid #293448;
+        border-radius: 15px;
+        padding: 60px 20px;
+        text-align: center;
+        color: #94a3b8;
+    }
+</style>
+
+<div class="movie-hero">
+
+    <div class="hero-label">
+        MINH TUE CINEMA
+    </div>
+
+    <h1 class="hero-title">
+        Thế giới điện ảnh
+        <br />
+        trong tầm tay bạn.
+    </h1>
+
+    <p class="hero-description">
+        Khám phá những bộ phim đặc sắc,
+        lựa chọn thể loại yêu thích và tận hưởng
+        những câu chuyện điện ảnh đầy cảm xúc.
+    </p>
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+
+        <a asp-controller="Genres"
+           asp-action="Index"
+           class="btn btn-outline-light px-4">
+            Khám phá thể loại
+        </a>
+
+        <a asp-action="Create"
+           class="btn btn-danger px-4">
+            + Thêm phim mới
+        </a>
+
+    </div>
+
+</div>
+
+<div class="movie-toolbar">
+
+    <div class="row g-3">
+
+        <div class="col-12 col-md-6">
+
+            <input type="text"
+                   id="searchMovie"
+                   class="form-control"
+                   placeholder="Tìm kiếm tên phim..." />
+
+        </div>
+
+        <div class="col-12 col-md-3">
+
+            <select id="genreSelect"
+                    class="form-select">
+
+                <option value="">
+                    Tất cả thể loại
+                </option>
+
+                @foreach (var genre in genres)
+                {
+                    <option value="@genre">
+                        @genre
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+        <div class="col-12 col-md-3">
+
+            <select id="sortMovie"
+                    class="form-select">
+
+                <option value="default">
+                    Sắp xếp mặc định
+                </option>
+
+                <option value="priceAsc">
+                    Giá thấp đến cao
+                </option>
+
+                <option value="priceDesc">
+                    Giá cao đến thấp
+                </option>
+
+                <option value="rating">
+                    Xếp hạng cao nhất
+                </option>
+
+                <option value="name">
+                    Tên phim A - Z
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="genre-filter">
+
+    <button type="button"
+            class="filter-button active"
+            data-genre="">
+        Tất cả phim
+    </button>
+
+    @foreach (var genre in genres)
+    {
+        <button type="button"
+                class="filter-button"
+                data-genre="@genre">
+            @genre
+        </button>
+    }
+
+</div>
+
+<div class="d-flex justify-content-between
+            align-items-center mb-4">
+
+    <h2 class="fw-bold mb-0">
+        Khám phá phim
+    </h2>
+
+    <span id="resultCount"
+          class="result-count">
+        @Model.Count() phim
+    </span>
+
+</div>
+
+<div class="row g-4" id="movieGrid">
+
+    @foreach (var item in Model)
+    {
+        var genreName = item.GenreObj?.Name
+                        ?? "Chưa phân loại";
+
+        var image = string.IsNullOrWhiteSpace(
+                        item.PicturePath)
+                    ? "/images/no-image.jpg"
+                    : item.PicturePath;
+
+        <div class="col-6 col-md-4 col-lg-3 movie-item"
+             data-title="@item.Title"
+             data-genre="@genreName"
+             data-price="@Convert.ToString(item.Price, System.Globalization.CultureInfo.InvariantCulture)"
+             data-rating="@item.Rated">
+
+            <div class="movie-card">
+
+                <a asp-action="Details"
+                   asp-route-id="@item.ID"
+                   class="poster-box">
+
+                    <img src="@image"
+                         alt="@item.Title"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='/images/no-image.jpg';" />
+
+                    <span class="movie-rating">
+                        ★ @item.Rated/5
+                    </span>
+
+                </a>
+
+                <div class="movie-content">
+
+                    <span class="movie-genre">
+                        @genreName
+                    </span>
+
+                    <h3 class="movie-title">
+                        @item.Title
+                    </h3>
+
+                    <div class="movie-summary">
+                        @item.Summary
+                    </div>
+
+                    <div class="movie-date">
+                        Phát hành:
+                        @Html.DisplayFor(modelItem => item.ReleaseDate)
+                    </div>
+
+                    <div class="movie-price">
+                        @string.Format("{0:N0}", item.Price) đ
+                    </div>
+
+                   <a asp-action="AddToCart"
+   asp-route-id="@item.ID"
+   class="buy-button">
+    🛒 Mua phim
+</a>
+
+                    <div class="movie-actions">
+
+                        <a asp-action="Details"
+                           asp-route-id="@item.ID"
+                           style="color:#60a5fa;">
+                            Chi tiết
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.ID"
+                           style="color:#4ade80;">
+                            Sửa
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.ID"
+                           style="color:#f87171;">
+                            Xóa
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<div id="emptyResult"
+     class="empty-result mt-4"
+     style="display:none;">
+
+    <h4>Không tìm thấy phim</h4>
+
+    <p>
+        Hãy thử tìm kiếm bằng tên hoặc thể loại khác.
+    </p>
+
+    <button type="button"
+            id="resetFilter"
+            class="btn btn-outline-light">
+        Xóa bộ lọc
+    </button>
+
+</div>
+
+@section Scripts {
+
+    <script>
+        const searchInput =
+            document.getElementById("searchMovie");
+
+        const genreSelect =
+            document.getElementById("genreSelect");
+
+        const sortSelect =
+            document.getElementById("sortMovie");
+
+        const movieGrid =
+            document.getElementById("movieGrid");
+
+        const resultCount =
+            document.getElementById("resultCount");
+
+        const emptyResult =
+            document.getElementById("emptyResult");
+
+        const filterButtons =
+            document.querySelectorAll(".filter-button");
+
+        const movies = Array.from(
+            document.querySelectorAll(".movie-item")
+        );
+
+        function normalizeText(value) {
+            return (value || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/đ/g, "d");
+        }
+
+        function filterMovies() {
+
+            const keyword =
+                normalizeText(searchInput.value.trim());
+
+            const genre = genreSelect.value;
+
+            let count = 0;
+
+            movies.forEach(movie => {
+
+                const title =
+                    normalizeText(movie.dataset.title);
+
+                const movieGenre =
+                    movie.dataset.genre;
+
+                const matchTitle =
+                    title.includes(keyword);
+
+                const matchGenre =
+                    genre === "" || movieGenre === genre;
+
+                const visible =
+                    matchTitle && matchGenre;
+
+                movie.style.display =
+                    visible ? "" : "none";
+
+                if (visible) {
+                    count++;
+                }
+
+            });
+
+            resultCount.textContent = count + " phim";
+
+            emptyResult.style.display =
+                count === 0 ? "block" : "none";
+
+            filterButtons.forEach(button => {
+
+                button.classList.toggle(
+                    "active",
+                    button.dataset.genre === genre
+                );
+
+            });
+        }
+
+        function sortMovies() {
+
+            const mode = sortSelect.value;
+
+            const sorted = [...movies];
+
+            if (mode === "priceAsc") {
+
+                sorted.sort((a, b) =>
+                    Number(a.dataset.price) -
+                    Number(b.dataset.price));
+
+            } else if (mode === "priceDesc") {
+
+                sorted.sort((a, b) =>
+                    Number(b.dataset.price) -
+                    Number(a.dataset.price));
+
+            } else if (mode === "rating") {
+
+                sorted.sort((a, b) =>
+                    Number(b.dataset.rating) -
+                    Number(a.dataset.rating));
+
+            } else if (mode === "name") {
+
+                sorted.sort((a, b) =>
+                    a.dataset.title.localeCompare(
+                        b.dataset.title, "vi"));
+
+            }
+
+            sorted.forEach(movie =>
+                movieGrid.appendChild(movie));
+
+            filterMovies();
+        }
+
+        searchInput.addEventListener(
+            "input", filterMovies);
+
+        genreSelect.addEventListener(
+            "change", filterMovies);
+
+        sortSelect.addEventListener(
+            "change", sortMovies);
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                genreSelect.value =
+                    button.dataset.genre;
+
+                filterMovies();
+
+            });
+
+        });
+
+        document.getElementById("resetFilter")
+            .addEventListener("click", () => {
+
+                searchInput.value = "";
+                genreSelect.value = "";
+                sortSelect.value = "default";
+
+                sortMovies();
+
+            });
+
+        filterMovies();
+    </script>
+}

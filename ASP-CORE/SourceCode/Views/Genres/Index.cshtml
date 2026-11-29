@@ -1,0 +1,300 @@
+
+@model IEnumerable<MSSV_HoVaTen.Models.Genre>
+@using Microsoft.EntityFrameworkCore
+@inject MSSV_HoVaTen.Data.ApplicationDbContext Db
+
+@{
+    ViewData["Title"] = "Khám phá thể loại";
+
+    var movies = await Db.Movies
+        .AsNoTracking()
+        .ToListAsync();
+}
+
+<style>
+    body {
+        background: #090d16 !important;
+        color: #ffffff;
+    }
+
+    .genre-page {
+        padding: 30px 0 60px;
+    }
+
+    .genre-label {
+        color: #ef4444;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 3px;
+    }
+
+    .genre-heading {
+        font-size: clamp(28px, 4vw, 42px);
+        font-weight: 800;
+        margin: 12px 0;
+    }
+
+    .genre-subtitle {
+        color: #94a3b8;
+        margin-bottom: 35px;
+    }
+
+    .genre-card {
+        position: relative;
+        height: 300px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #182235;
+        border: 1px solid #293448;
+        transition: all .3s ease;
+    }
+
+    .genre-card:hover {
+        transform: translateY(-5px);
+        border-color: #ef4444;
+        box-shadow: 0 12px 30px rgba(0,0,0,.4);
+    }
+
+    .genre-posters {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        overflow: hidden;
+    }
+
+    .genre-posters img {
+        flex: 1;
+        width: 0;
+        min-width: 0;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 25%;
+        transition: transform .5s ease;
+    }
+
+    .genre-card:hover .genre-posters img {
+        transform: scale(1.06);
+    }
+
+    .genre-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            rgba(5,8,15,.98) 0%,
+            rgba(5,8,15,.75) 30%,
+            rgba(5,8,15,.08) 85%
+        );
+        pointer-events: none;
+    }
+
+    .genre-content {
+        position: absolute;
+        bottom: 22px;
+        left: 24px;
+        right: 24px;
+    }
+
+    .genre-name {
+        font-size: 28px;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 6px;
+    }
+
+    .genre-description {
+        color: #cbd5e1;
+        font-size: 14px;
+    }
+
+    .genre-count {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(0,0,0,.75);
+        color: white;
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-size: 13px;
+    }
+
+    .genre-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 15px;
+    }
+
+    .genre-action {
+        color: white;
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.2);
+        padding: 7px 14px;
+        border-radius: 7px;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    .genre-action:hover {
+        background: white;
+        color: #111827;
+    }
+
+    .genre-add {
+        background: #dc2626;
+        color: white;
+        padding: 11px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .genre-add:hover {
+        background: #b91c1c;
+        color: white;
+    }
+</style>
+
+<div class="genre-page">
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-3">
+
+        <div>
+            <div class="genre-label">
+                KHÁM PHÁ ĐIỆN ẢNH
+            </div>
+
+            <h1 class="genre-heading">
+                Bạn muốn xem gì hôm nay?
+            </h1>
+
+            <p class="genre-subtitle">
+                Khám phá thế giới phim theo thể loại yêu thích.
+            </p>
+        </div>
+
+        <a asp-action="Create"
+           class="genre-add">
+            + Thêm thể loại
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var item in Model)
+        {
+            var genreMovies = movies
+                .Where(m => m.GenreID == item.ID)
+                .ToList();
+
+            var posters = genreMovies
+                .Where(m => !string.IsNullOrWhiteSpace(m.PicturePath))
+                .Take(3)
+                .ToList();
+
+            var name = item.Name.ToLowerInvariant();
+
+            var description = "Khám phá những bộ phim hấp dẫn";
+
+            if (name.Contains("viễn"))
+            {
+                description = "Khám phá những thế giới vượt xa trí tưởng tượng";
+            }
+            else if (name.Contains("hành"))
+            {
+                description = "Kịch tính, mãn nhãn và đầy thử thách";
+            }
+            else if (name.Contains("tình"))
+            {
+                description = "Những câu chuyện tình yêu đầy cảm xúc";
+            }
+            else if (name.Contains("tâm"))
+            {
+                description = "Khám phá chiều sâu tâm lý con người";
+            }
+
+            <div class="col-12 col-md-6">
+
+                <div class="genre-card">
+
+                    <div class="genre-posters">
+
+                        @if (posters.Count > 0)
+                        {
+                            foreach (var movie in posters)
+                            {
+                                <img src="@movie.PicturePath"
+                                     alt="@movie.Title"
+                                     onerror="this.onerror=null;this.src='/images/no-image.jpg';" />
+                            }
+                        }
+                        else
+                        {
+                            <img src="/images/no-image.jpg"
+                                 alt="@item.Name" />
+                        }
+
+                    </div>
+
+                    <div class="genre-overlay"></div>
+
+                    <div class="genre-count">
+                        @genreMovies.Count phim
+                    </div>
+
+                    <div class="genre-content">
+
+                        <h2 class="genre-name">
+                            @item.Name
+                        </h2>
+
+                        <div class="genre-description">
+                            @description
+                        </div>
+
+                        <div class="genre-actions">
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.ID"
+                               class="genre-action">
+                                Chi tiết
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@item.ID"
+                               class="genre-action">
+                                Chỉnh sửa
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.ID"
+                               class="genre-action">
+                                Xóa
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <div class="mt-5">
+
+        <a asp-controller="Movies"
+           asp-action="Index"
+           style="color:#94a3b8;text-decoration:none;">
+
+            ← Quay lại khám phá phim
+
+        </a>
+
+    </div>
+
+</div>

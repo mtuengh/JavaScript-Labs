@@ -1,0 +1,6 @@
+SourceCode/appsettings.json
+SourceCode/appsettings.Development.json
+SourceCode/bin/
+SourceCode/obj/
+SourceCode/publish/
+SourceCode/publish.zip
